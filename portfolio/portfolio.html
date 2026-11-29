@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Portfolio Module 8 - Task Management REST API</title>
+  <style>
+    @page { size: A4; margin: 13mm 13mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: #0f172a;
+      background: #f8fafc;
+      margin: 0;
+      padding: 28px;
+      line-height: 1.55;
+    }
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 40px 44px;
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+    }
+    .hero {
+      border-bottom: 3px solid #1d4ed8;
+      padding-bottom: 18px;
+      margin-bottom: 26px;
+    }
+    .kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #1d4ed8;
+      margin-bottom: 6px;
+    }
+    h1 { margin: 0 0 8px 0; font-size: 28px; color: #0f172a; }
+    .subtitle { margin: 0; color: #475569; font-size: 15px; }
+    h2 {
+      font-size: 19px;
+      color: #0f172a;
+      margin-top: 30px;
+      margin-bottom: 12px;
+      padding-left: 12px;
+      border-left: 4px solid #1d4ed8;
+    }
+    h3 { font-size: 15.5px; color: #1e293b; margin-top: 20px; margin-bottom: 8px; }
+    p { margin: 0 0 12px 0; font-size: 14.2px; color: #334155; }
+    ul, ol { margin: 0 0 14px 0; padding-left: 22px; font-size: 14px; color: #334155; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'Cascadia Code', 'Consolas', monospace;
+      font-size: 12.8px;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #0f172a;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      text-align: left;
+    }
+    th { background: #eff6ff; color: #1e3a8a; font-weight: 700; }
+    .figure {
+      margin: 18px 0 24px 0;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+    }
+    .caption {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #475569;
+    }
+    .caption strong { color: #0f172a; }
+    .pill-ok { color: #15803d; font-weight: 700; }
+    .pill-err { color: #b91c1c; font-weight: 700; }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .page { box-shadow: none; padding: 0; max-width: 100%; }
+      h2, h3 { break-after: avoid; page-break-after: avoid; }
+      .figure { break-inside: avoid; page-break-inside: avoid; margin: 8px 0 12px 0; padding: 10px; }
+      .figure img { width: auto; max-width: 100%; max-height: 220mm; height: auto; margin: 0 auto; }
+      .figure.compact img { max-height: 162mm; }
+      table { break-inside: avoid; page-break-inside: avoid; }
+      .desc-block { break-inside: avoid; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="hero">
+      <div class="kicker">Portfolio Module 8: REST API dan Proyek Backend</div>
+      <h1>Task Management REST API</h1>
+      <p class="subtitle">Implementasi REST API CRUD dengan Node.js, Express, Validasi Input, Allowlist Field, dan Error Handling Konsisten</p>
+    </div>
+
+    <h2>1. Project Overview</h2>
+    <p>
+      <strong>Task Management REST API</strong> adalah layanan backend berbasis <strong>Node.js</strong> dan <strong>Express</strong> untuk mengelola daftar tugas (<em>task</em>) melalui pertukaran data berformat JSON. Proyek ini menerapkan 5 operasi CRUD utama (<strong>Create, Read All, Read Detail, Update, Delete</strong>), pemisahan struktur kode berlapis (<em>entry point, route, controller, service, repository, middleware, helper</em>), validasi input ketat dengan <em>allowlist field</em>, serta penanganan error terpusat dengan status code HTTP yang sesuai. Penyimpanan data menggunakan array <em>in-memory</em> dengan ID auto-increment yang stabil.
+    </p>
+
+    <h2>2. Project Screenshots</h2>
+    <div class="figure compact">
+      <img src="screenshots/01-struktur-dan-entrypoint.png" alt="Struktur Proyek dan Entry Point">
+      <div class="caption"><strong>Gambar 1. Struktur Folder, Daftar Endpoint, Route Modular, dan Entry Point (<code>app.js</code>):</strong> Memperlihatkan pemisahan lapisan kode sesuai arsitektur Express modular, pendaftaran prefix <code>/api/tasks</code> menggunakan <code>express.Router()</code>, serta pemasangan middleware error di akhir.</div>
+    </div>
+    <div class="figure">
+      <img src="screenshots/02-validasi-dan-error-handling.png" alt="Validasi Input dan Error Handling">
+      <div class="caption"><strong>Gambar 2. Validasi Input, Allowlist Field, dan Error Handling:</strong> Memperlihatkan aturan validasi di <code>taskService.js</code>, error middleware 4 parameter <code>(err, req, res, next)</code> di <code>errorHandler.js</code>, controller tipis di <code>taskController.js</code>, serta format JSON seragam di <code>responseHelper.js</code>.</div>
+    </div>
+
+    <h2>3. API Testing Evidence</h2>
+    <p>Pengujian dilakukan langsung pada server Express di <code>http://localhost:3000</code> menggunakan <code>curl -i</code> dan skrip pengujian otomatis <code>node --test</code> untuk skenario berhasil maupun gagal.</p>
+    <table>
+      <thead>
+        <tr><th>Skenario</th><th>Method &amp; Endpoint</th><th>Status HTTP</th><th>Ringkasan Hasil</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Create Task</td><td><code>POST /api/tasks</code></td><td class="pill-ok">201 Created</td><td>Tugas baru tersimpan dengan ID stabil (3)</td></tr>
+        <tr><td>Read All Tasks</td><td><code>GET /api/tasks</code></td><td class="pill-ok">200 OK</td><td>Mengembalikan seluruh daftar tugas dalam array JSON</td></tr>
+        <tr><td>Read Task Detail</td><td><code>GET /api/tasks/3</code></td><td class="pill-ok">200 OK</td><td>Mengembalikan detail tugas ID 3</td></tr>
+        <tr><td>Update Task</td><td><code>PUT /api/tasks/3</code></td><td class="pill-ok">200 OK</td><td>Memperbarui <code>title</code> dan <code>completed</code> serta <code>updatedAt</code></td></tr>
+        <tr><td>Delete Task</td><td><code>DELETE /api/tasks/3</code></td><td class="pill-ok">200 OK</td><td>Menghapus tugas ID 3 dan mengembalikan data yang dihapus</td></tr>
+        <tr><td>Validasi Input Gagal</td><td><code>POST /api/tasks</code></td><td class="pill-err">400 Bad Request</td><td>Menolak <code>title</code> kosong dan <code>completed</code> non-boolean</td></tr>
+        <tr><td>Format JSON Rusak</td><td><code>POST /api/tasks</code></td><td class="pill-err">400 Bad Request</td><td>Menangkap <code>SyntaxError</code> body parser menjadi JSON rapi</td></tr>
+        <tr><td>Tugas Tidak Ditemukan</td><td><code>GET /api/tasks/999</code></td><td class="pill-err">404 Not Found</td><td>Mengembalikan pesan tugas ID 999 tidak ditemukan</td></tr>
+        <tr><td>ID Tidak Valid</td><td><code>GET /api/tasks/abc</code></td><td class="pill-err">400 Bad Request</td><td>Menolak ID non-numerik</td></tr>
+        <tr><td>Endpoint Tidak Dikenal</td><td><code>GET /api/unknown</code></td><td class="pill-err">404 Not Found</td><td>Ditangani <code>notFoundHandler</code> dengan JSON konsisten</td></tr>
+      </tbody>
+    </table>
+
+    <div class="figure">
+      <img src="screenshots/03-uji-crud-create-read.png" alt="Bukti Uji Create dan Read">
+      <div class="caption"><strong>Gambar 3. Bukti Uji Skenario Berhasil (Create, Read All, Read Detail):</strong> Memperlihatkan perintah <code>curl -i</code>, status HTTP (<code>201 Created</code> dan <code>200 OK</code>), header <code>Content-Type: application/json</code>, dan body respons JSON.</div>
+    </div>
+    <div class="figure">
+      <img src="screenshots/04-uji-crud-update-delete.png" alt="Bukti Uji Update dan Delete">
+      <div class="caption"><strong>Gambar 4. Bukti Uji Skenario Berhasil (Update dan Delete Task):</strong> Memperlihatkan perubahan data tugas ID 3 lewat <code>PUT /api/tasks/3</code> (<code>200 OK</code>) serta penghapusan melalui <code>DELETE /api/tasks/3</code> (<code>200 OK</code>).</div>
+    </div>
+    <div class="figure">
+      <img src="screenshots/05-uji-skenario-gagal.png" alt="Bukti Uji Skenario Gagal">
+      <div class="caption"><strong>Gambar 5. Bukti Uji Skenario Gagal (400 Bad Request dan 404 Not Found):</strong> Memperlihatkan penanganan konsisten untuk validasi input gagal, JSON rusak, ID tidak valid, tugas tidak ditemukan, dan endpoint tidak dikenal.</div>
+    </div>
+    <div class="figure">
+      <img src="screenshots/06-uji-otomatis-node-test.png" alt="Bukti Uji Otomatis">
+      <div class="caption"><strong>Gambar 6. Hasil Verifikasi Otomatis (<code>npm test</code>):</strong> Seluruh 13 skenario uji otomatis lulus (13 pass, 0 fail), mencakup CRUD penuh, stabilitas ID setelah penghapusan, allowlist field, validasi 400, dan error 404.</div>
+    </div>
+
+    <div class="desc-block">
+    <h2>4. Project Description</h2>
+    <h3>A. Fitur CRUD</h3>
+    <ul>
+      <li><strong>Create Task (<code>POST /api/tasks</code>):</strong> Menambahkan tugas baru dengan <code>title</code> wajib serta <code>description</code> dan <code>completed</code> opsional; menghasilkan ID stabil dan status <code>201 Created</code>.</li>
+      <li><strong>Read All Tasks (<code>GET /api/tasks</code>):</strong> Menampilkan seluruh daftar tugas yang tersimpan di memori dengan status <code>200 OK</code>.</li>
+      <li><strong>Read Task Detail (<code>GET /api/tasks/:id</code>):</strong> Menampilkan detail satu tugas berdasarkan ID; mengembalikan <code>200 OK</code> atau <code>404 Not Found</code>.</li>
+      <li><strong>Update Task (<code>PUT /api/tasks/:id</code>):</strong> Memperbarui field yang diizinkan berdasarkan ID dan memperbarui <code>updatedAt</code> dengan status <code>200 OK</code>.</li>
+      <li><strong>Delete Task (<code>DELETE /api/tasks/:id</code>):</strong> Menghapus tugas berdasarkan ID dan mengembalikan data yang terhapus dengan status <code>200 OK</code>; counter ID tetap maju sehingga ID tidak pernah dipakai ulang.</li>
+    </ul>
+
+    <h3>B. Validasi Input dan Allowlist Field</h3>
+    <ul>
+      <li>Parameter <code>:id</code> divalidasi sebagai bilangan bulat positif (<code>/^[1-9]\d*$/</code>) agar input seperti <code>abc</code> atau <code>0</code> langsung ditolak dengan <code>400 Bad Request</code>.</li>
+      <li><code>title</code> wajib berupa teks tidak kosong, <code>description</code> bertipe string, dan <code>completed</code> bertipe boolean.</li>
+      <li>Penerapan <strong>allowlist field</strong> hanya memproses <code>title</code>, <code>description</code>, dan <code>completed</code> sehingga field internal seperti <code>id</code> atau properti asing dari client tidak dapat menimpa data internal.</li>
+    </ul>
+
+    <h3>C. Error Handling dan Konsistensi Response</h3>
+    <ul>
+      <li>Format respons disatukan lewat <code>responseHelper.js</code>: <code>{ status: "success", message, data }</code> untuk sukses dan <code>{ status: "error", message, errors? }</code> untuk gagal.</li>
+      <li>Middleware error terpusat 4 parameter <code>(err, req, res, next)</code> dipasang paling akhir di <code>app.js</code> untuk menangkap <code>AppError</code> (<code>400</code>/<code>404</code>), kesalahan sintaks JSON dari <code>express.json()</code> (<code>400</code>), route tidak ditemukan (<code>404</code>), dan error tak terduga (<code>500</code>) secara konsisten.</li>
+    </ul>
+    </div>
+  </div>
+</body>
+</html>
